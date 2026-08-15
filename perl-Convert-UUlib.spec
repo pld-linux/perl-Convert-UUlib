@@ -41,7 +41,7 @@ PERL_CANARY_STABILITY_NOPROMPT=1 \
 %{__perl} Makefile.PL \
 	INSTALLDIRS=vendor
 
-%{__make} \
+%{__make} -j1 \
 	CC="%{__cc}" \
 	OPTIMIZE="%{rpmcflags}"
 
