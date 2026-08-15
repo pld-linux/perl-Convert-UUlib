@@ -1,0 +1,22 @@
+--- Convert-UUlib-1.71/uulib/crc32.h.orig	2020-02-27 16:39:24.000000000 +0100
++++ Convert-UUlib-1.71/uulib/crc32.h	2026-08-15 23:29:28.777235509 +0200
+@@ -1,6 +1,8 @@
+ #ifndef __CRC32_H__
+ #define __CRC32_H__
+ 
++#include "config.h"
++
+ #ifndef _ANSI_ARGS_
+ #ifdef PROTOTYPES
+ #define _ANSI_ARGS_(c)	c
+--- Convert-UUlib-1.71/uulib/uudeview.h.orig	2009-08-24 06:49:26.000000000 +0200
++++ Convert-UUlib-1.71/uulib/uudeview.h	2026-08-15 23:30:00.632406155 +0200
+@@ -24,6 +24,8 @@
+  * $Id$
+  */
+ 
++#include "config.h"
++
+ #ifndef _ANSI_ARGS_
+ #ifdef PROTOTYPES
+ #define _ANSI_ARGS_(c)	c
