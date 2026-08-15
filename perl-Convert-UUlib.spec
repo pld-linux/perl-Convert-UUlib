@@ -12,6 +12,7 @@ Group:		Development/Languages/Perl
 Source0:	http://www.cpan.org/modules/by-module/Convert/%{pdir}-%{pnam}-%{version}.tar.gz
 # Source0-md5:	da734f09c9a73aed957d6dd5034bd856
 Patch0:		includes.patch
+Patch1:		missing-arg.patch
 URL:		http://search.cpan.org/dist/Convert-UUlib/
 BuildRequires:	autoconf
 BuildRequires:	perl-Canary-Stability >= 2012
@@ -30,6 +31,7 @@ kodującej/rozkodowującej uulib (nazywanej też uudeview/uuenview).
 %prep
 %setup -q -n %{pdir}-%{pnam}-%{version}
 %patch -P0 -p1
+%patch -P1 -p1
 
 %build
 cd uulib

@@ -1,0 +1,14 @@
+--- Convert-UUlib-1.71/UUlib.xs.orig	2020-03-02 23:20:58.000000000 +0100
++++ Convert-UUlib-1.71/UUlib.xs	2026-08-15 23:33:46.617265937 +0200
+@@ -355,6 +355,11 @@
+ 	int	filemode
+ 	int	partno
+ 	long	linperfile
++	unsigned int * crcptr
++        CODE:
++        RETVAL = UUEncodePartial(outfile,infile,infname,encoding,outfname,mimetype,filemode,partno,linperfile,NULL);
++	OUTPUT:
++        RETVAL
+ 
+ int
+ UUEncodeToStream(outfile,infile,infname,encoding,outfname,filemode)
