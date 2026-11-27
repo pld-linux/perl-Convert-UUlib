@@ -1,0 +1,31 @@
+# configure.in never defines PROTOTYPES, so the K&R fallback made every declaration "(void)" under C23
+diff -ru Convert-UUlib-1.8.orig/uulib/crc32.h Convert-UUlib-1.8/uulib/crc32.h
+--- Convert-UUlib-1.8.orig/uulib/crc32.h	2026-11-27 15:20:57.435127780 +0100
++++ Convert-UUlib-1.8/uulib/crc32.h	2026-11-27 15:20:57.524094714 +0100
+@@ -4,11 +4,7 @@
+ #include "config.h"
+ 
+ #ifndef _ANSI_ARGS_
+-#ifdef PROTOTYPES
+ #define _ANSI_ARGS_(c)	c
+-#else
+-#define _ANSI_ARGS_(c)	()
+-#endif
+ #endif
+ 
+ #include "ecb.h"
+diff -ru Convert-UUlib-1.8.orig/uulib/uudeview.h Convert-UUlib-1.8/uulib/uudeview.h
+--- Convert-UUlib-1.8.orig/uulib/uudeview.h	2026-11-27 15:20:57.435443699 +0100
++++ Convert-UUlib-1.8/uulib/uudeview.h	2026-11-27 15:20:57.523584047 +0100
+@@ -29,11 +29,7 @@
+ #include "config.h"
+ 
+ #ifndef _ANSI_ARGS_
+-#ifdef PROTOTYPES
+ #define _ANSI_ARGS_(c)	c
+-#else
+-#define _ANSI_ARGS_(c)	()
+-#endif
+ #endif
+ 
+ /*

@@ -3,19 +3,21 @@
 Summary:	Convert::UUlib - Perl interface to the uulib library
 Summary(pl.UTF-8):	Convert::UUlib - interfejs Perla dla biblioteki uulib
 Name:		perl-Convert-UUlib
-Version:	1.71
-Release:	8
+Version:	1.8
+Release:	1
 Epoch:		2
 # same as perl, but library is GPL
 License:	GPL
 Group:		Development/Languages/Perl
 Source0:	http://www.cpan.org/modules/by-module/Convert/%{pdir}-%{pnam}-%{version}.tar.gz
-# Source0-md5:	da734f09c9a73aed957d6dd5034bd856
+# Source0-md5:	fd470299600064c283d9a52348cdb4ef
 Patch0:		includes.patch
 Patch1:		missing-arg.patch
+Patch2:		prototypes.patch
 URL:		http://search.cpan.org/dist/Convert-UUlib/
 BuildRequires:	autoconf
 BuildRequires:	perl-Canary-Stability >= 2012
+BuildRequires:	perl-common-sense >= 3.74
 BuildRequires:	perl-devel >= 1:5.8.4
 BuildRequires:	rpm-perlprov >= 4.1-13
 BuildRoot:	%{tmpdir}/%{name}-%{version}-root-%(id -u -n)
@@ -32,6 +34,7 @@ kodującej/rozkodowującej uulib (nazywanej też uudeview/uuenview).
 %setup -q -n %{pdir}-%{pnam}-%{version}
 %patch -P0 -p1
 %patch -P1 -p1
+%patch -P2 -p1
 
 %build
 cd uulib
